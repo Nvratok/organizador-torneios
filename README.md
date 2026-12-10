@@ -1,4 +1,4 @@
-# Organizador de torneios
+# FAB, rodada!
 
 Site estático (GitHub Pages) com banco no Supabase.
 

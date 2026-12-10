@@ -157,7 +157,7 @@ function authCard() {
 }
 const whoLine = () => st.me && st.profile ? `<p class="sub" style="margin-top:-8px">Você: ${esc(st.profile.nick)} · ID ${esc(st.profile.code)}${st.org ? ' · organizador' : ''} · <a href="#" data-a="logout" style="color:#fff">Sair</a></p>` : '';
 function renderHome() {
-  $('#top').innerHTML = `<div class="in"><h1>Organizador de torneios</h1><p class="sub">Suíço com regras oficiais de pareamento e desempate, com top 4 ou top 8 opcional.</p>${whoLine()}</div>`;
+  $('#top').innerHTML = `<div class="in"><h1>FAB, rodada!</h1><p class="sub">Suíço com regras oficiais de pareamento e desempate, com top 4 ou top 8 opcional.</p>${whoLine()}</div>`;
   if (st.mode === 'noconfig') { $('#main').innerHTML = `<div class="wrap"><div class="card">Falta configurar o endereço e a chave do Supabase em config.js.</div></div>`; return; }
   if (st.mode === 'loading') { $('#main').innerHTML = `<div class="wrap"><p class="mute">Carregando torneios…</p></div>`; return; }
   const list = st.list.slice().sort((a, b) => (b.when || '').localeCompare(a.when || '') || (b.updated || 0) - (a.updated || 0));
