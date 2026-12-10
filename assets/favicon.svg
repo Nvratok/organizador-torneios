@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dea0"/><stop offset=".5" stop-color="#d2a64f"/><stop offset="1" stop-color="#9a6a2a"/></linearGradient>
+<linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c0303a"/><stop offset="1" stop-color="#6e1218"/></linearGradient></defs>
+<rect width="64" height="64" rx="14" fill="#1d1815"/>
+<circle cx="32" cy="32" r="29" fill="#2a231e" stroke="url(#g)" stroke-width="3"/>
+<g stroke="#d2a64f" stroke-width="2" stroke-linecap="round"><line x1="56.00" y1="32.00" x2="59.50" y2="32.00"/><line x1="52.78" y1="44.00" x2="55.82" y2="45.75"/><line x1="44.00" y1="52.78" x2="45.75" y2="55.82"/><line x1="32.00" y1="56.00" x2="32.00" y2="59.50"/><line x1="20.00" y1="52.78" x2="18.25" y2="55.82"/><line x1="11.22" y1="44.00" x2="8.18" y2="45.75"/><line x1="8.00" y1="32.00" x2="4.50" y2="32.00"/><line x1="11.22" y1="20.00" x2="8.18" y2="18.25"/><line x1="20.00" y1="11.22" x2="18.25" y2="8.18"/><line x1="32.00" y1="8.00" x2="32.00" y2="4.50"/><line x1="44.00" y1="11.22" x2="45.75" y2="8.18"/><line x1="52.78" y1="20.00" x2="55.82" y2="18.25"/></g>
+<circle cx="32" cy="32" r="21.5" fill="none" stroke="#6e5a47" stroke-width="1.2"/>
+<path d="M32.00 15.00L34.87 25.07L44.02 19.98L38.93 29.13L49.00 32.00L38.93 34.87L44.02 44.02L34.87 38.93L32.00 49.00L29.13 38.93L19.98 44.02L25.07 34.87L15.00 32.00L25.07 29.13L19.98 19.98L29.13 25.07Z" fill="url(#r)" stroke="url(#g)" stroke-width="1.8" stroke-linejoin="round"/>
+<circle cx="32" cy="32" r="3.2" fill="url(#g)"/>
+</svg>
