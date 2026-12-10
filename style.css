@@ -1,0 +1,113 @@
+/* VOICE: o salão da guilda; sombrio, artesanal, solene, mas legível na mesa de jogo
+   IDEA: o verso de uma carta: pedra escura, vitral gravado em linhas finas, um selo circular ao centro
+   PICTURE: o selo de anéis e raios atrás do cabeçalho e, bem fraco, atrás da página inteira
+   COLOUR and TYPE: pedra #1d1815, linhas de chumbo #6e5a47, vermelho-sangue #8f1d24, ouro #d2a64f; Cinzel Decorative no título, Cinzel nos cabeçalhos, Inter no texto
+   LAYOUT: cabeçalho como faixa gravada com o selo; painéis de pedra com moldura dupla, uma coluna até 1100px */
+:root{color-scheme:dark;--bg:#1d1815;--stone:#2a231e;--stone2:#342b25;--card:#2a231e;--ink:#eee3d3;--mute:#b3a491;--line:#4e4136;--lead:#6e5a47;--red:#8f1d24;--red2:#e0626a;--gold:#d2a64f;--gold2:#f0d08a;--act:#d2a64f;--actbg:rgba(210,166,79,.14);--win:#8f1d24}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+  background:radial-gradient(ellipse at 50% -10%,rgba(143,29,36,.22),transparent 60%),radial-gradient(ellipse at 50% 120%,rgba(210,166,79,.07),transparent 55%),var(--bg)}
+body::before{content:"";position:fixed;left:50%;top:50%;width:min(140vw,1400px);aspect-ratio:1;transform:translate(-50%,-38%);background:url(assets/sigil.svg) center/contain no-repeat;opacity:.07;pointer-events:none;z-index:0}
+header,main,.toast,.modal{position:relative;z-index:1}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0;letter-spacing:.02em}
+a{color:var(--gold2)}
+
+/* cabeçalho: faixa gravada com o selo */
+.top{position:relative;overflow:hidden;padding:30px max(4vw,16px) 0;color:var(--ink);
+  background:linear-gradient(180deg,rgba(14,11,9,.65),rgba(14,11,9,.2)),var(--stone);
+  border-bottom:1px solid var(--lead);box-shadow:inset 0 -1px 0 rgba(210,166,79,.25)}
+.top::before{content:"";position:absolute;right:-90px;top:50%;width:420px;aspect-ratio:1;transform:translateY(-50%);background:url(assets/sigil.svg) center/contain no-repeat;opacity:.35;pointer-events:none}
+.top::after{content:"";position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--red) 50%,var(--gold) 80%,transparent);opacity:.7}
+.top .in,.wrap{max-width:1100px;margin:0 auto;position:relative}
+.top h1{font-family:"Cinzel Decorative",Cinzel,Georgia,serif;font-weight:700;font-size:clamp(28px,4.4vw,46px);
+  background:linear-gradient(180deg,#f6dea0 0%,#d2a64f 45%,#9a6a2a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(0,0,0,.6));max-width:780px}
+.top .sub{color:var(--mute);margin:8px 0 16px;font-size:15px;max-width:720px}
+.top .in>.sub:last-child{margin-bottom:26px}
+.top a.back{color:var(--gold2);font-size:14px;text-decoration:none;display:inline-block;margin-bottom:10px}
+.top .sub a{color:var(--gold2)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;position:relative}
+.tabs button{flex:none;background:transparent;color:var(--mute);border:1px solid transparent;border-bottom:0;padding:12px 18px;font:600 15px Cinzel,Georgia,serif;letter-spacing:.03em;border-radius:10px 10px 0 0;cursor:pointer;min-height:44px}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{background:var(--bg);color:var(--gold2);border-color:var(--lead)}
+
+.wrap{padding:26px max(4vw,16px) 64px}
+/* painel de pedra com moldura dupla */
+.card{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.025),transparent 40%),var(--card);border:1px solid var(--lead);border-radius:14px;padding:20px;
+  box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px rgba(210,166,79,.18),0 10px 30px rgba(0,0,0,.35)}
+.card h3{color:var(--gold2)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.btn{font:600 15px Inter,sans-serif;border:1px solid var(--lead);background:var(--stone2);color:var(--ink);border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--gold)}
+.btn.pri{background:linear-gradient(180deg,#a8262e,#7a161c);border-color:var(--gold);color:#fff3dc;box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+.btn.red{color:var(--red2)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.res button:focus-visible,.tabs button:focus-visible,.bm button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:#191512;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input::placeholder,textarea::placeholder{color:#7d6f60}
+input[type=datetime-local]{color-scheme:dark}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px;color:var(--mute)}
+.mute{color:var(--mute);font-size:14px}
+.note{background:rgba(143,29,36,.18);border:1px solid rgba(224,98,106,.35);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:16px}
+.tlist .card{cursor:pointer;display:block;text-align:left;width:100%;font:inherit;color:inherit;transition:border-color .15s}
+.tlist .card:hover{border-color:var(--gold)}
+.tlist h3{font-size:21px;margin-bottom:8px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--actbg);color:var(--gold2);border:1px solid rgba(210,166,79,.35)}
+
+/* mesas */
+.match{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.match:first-child{border-top:0}
+.tno{font:700 26px Cinzel,serif;text-align:center;color:var(--gold);display:grid;place-items:center;aspect-ratio:1;border:1px solid var(--lead);border-radius:50%;box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 4px rgba(210,166,79,.25)}
+.tno small{display:block;font:600 10px Inter,sans-serif;color:var(--mute);margin-bottom:-6px}
+.res{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px}
+.res button{font:600 15px Inter,sans-serif;border:1px solid var(--line);background:#211b17;color:var(--ink);border-radius:10px;padding:10px;min-height:50px;cursor:pointer;overflow-wrap:anywhere}
+.res button:hover{border-color:var(--lead)}
+.res button.on{background:linear-gradient(180deg,#a8262e,#7a161c);border-color:var(--gold);color:#fff3dc}
+.res button.dr{padding:10px 12px;font-size:13px}
+.res button .pts{display:block;font-weight:400;font-size:12px;opacity:.75}
+.res.mine{grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 6px}.res.mine.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.res.mine button{min-height:64px;font:700 18px Cinzel,serif}
+.extra{margin-top:6px;font-size:13px}
+.extra button{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit;padding:4px;min-height:32px}
+.extra button.on{color:var(--red2);font-weight:700}
+.warn{color:var(--red2);font-weight:600;display:block;margin:4px 0}
+.okr{color:var(--gold2);font-weight:600;display:block;margin:4px 0}
+.bye{color:var(--mute)}
+
+/* classificação */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font:600 12px Cinzel,serif;letter-spacing:.04em;color:var(--gold)}
+th:nth-child(2),td:nth-child(2){text-align:left;white-space:normal}
+td.pos{font:700 16px Cinzel,serif;color:var(--gold2)}
+tbody tr:nth-child(-n+3) td.pos{color:#f6dea0}
+tr.cut td{border-bottom:2px solid var(--red2)}
+tr.drop td{opacity:.45}
+.scroll{overflow-x:auto}
+
+/* chave */
+.bracket{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:18px;overflow-x:auto;padding-bottom:8px}
+.col{display:flex;flex-direction:column;justify-content:space-around;gap:14px}
+.col h3{font-size:16px;margin-bottom:4px;color:var(--gold)}
+.bm{border:1px solid var(--lead);border-radius:12px;overflow:hidden;background:#211b17}
+.bm button{display:flex;justify-content:space-between;gap:8px;width:100%;border:0;background:none;color:var(--ink);font:500 15px Inter,sans-serif;padding:12px;min-height:46px;cursor:pointer;text-align:left}
+.bm button+button{border-top:1px solid var(--line)}
+.bm button.on{background:linear-gradient(180deg,#a8262e,#7a161c);color:#fff3dc;font-weight:700}
+.bm button:disabled{cursor:default}
+.bm .sd{color:inherit;opacity:.65;font-size:13px}
+.champ{text-align:center;padding:34px 18px;overflow:hidden}
+.champ::before{content:"";position:absolute;left:50%;top:50%;width:360px;aspect-ratio:1;transform:translate(-50%,-50%);background:url(assets/sigil.svg) center/contain no-repeat;opacity:.25;pointer-events:none}
+.champ h2{position:relative;font-family:"Cinzel Decorative",Cinzel,serif;font-size:clamp(30px,5vw,50px);margin-top:10px;background:linear-gradient(180deg,#f6dea0,#d2a64f 50%,#9a6a2a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.champ .pill{position:relative}
+
+.plist{list-style:none;margin:0;padding:0}
+.plist li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+.plist li:first-child{border-top:0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--stone2);border:1px solid var(--gold);color:var(--ink);padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:10}
+.toast.on{opacity:1}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:16px;z-index:5}
+.modal .card{max-width:420px;width:100%}
+@media(prefers-reduced-motion:reduce){.toast,.tlist .card{transition:none}}
+@media(max-width:600px){.top::before{width:300px;right:-120px;opacity:.25}.bracket{grid-auto-flow:row;grid-auto-columns:auto}.tabs button{padding:12px 11px;font-size:14px}table{font-size:13px}th,td{padding:8px 5px}.match{grid-template-columns:44px minmax(0,1fr)}.tno{font-size:19px}.hide-s{display:none}}

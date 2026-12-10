@@ -4,92 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Organizador de torneios</title>
-<meta name="claude:search" content="Organizador de torneios de card game entre amigos, no formato suíço com eliminatória opcional de top 4 ou top 8. Cadastre jogadores, gere pareamentos sem revanche, lance resultados e veja a classificação com desempates. Visual escuro e vermelho, parecido com um software de torneio de loja ou um chaveamento.">
+<meta name="theme-color" content="#1d1815">
+<link rel="icon" href="assets/sigil.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE: o painel do juiz numa loja de cards, direto e confiável
-   IDEA: a folha de pareamento colada na parede, com mesas numeradas e chaveamento
-   PICTURE: a própria ferramenta: mesas grandes, resultados em um toque, chave do top 8
-   COLOUR and TYPE: carmim #9b1c2e em faixa, papel claro / grafite à noite, verde-azulado #0e7c7b nas ações; Cinzel nos títulos, Inter no resto
-   LAYOUT: faixa de cabeçalho com o torneio e o estado, abas, conteúdo em uma coluna de até 1100px */
-:root{color-scheme:light dark;--bg:light-dark(#f4f2ef,#121214);--card:light-dark(#fff,#1c1c20);--ink:light-dark(#1b1517,#ece8e6);--mute:light-dark(#6b6265,#a29b9d);--line:light-dark(#e3dedb,#2e2d33);--red:#9b1c2e;--red2:light-dark(#7d1524,#c23a4d);--act:light-dark(#0e7c7b,#2fb3b1);--actbg:light-dark(#e2f3f2,#143433);--win:light-dark(#0e7c7b,#2fb3b1)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
-.top{background:var(--red);color:#fff;padding:22px max(4vw,16px) 0}
-.top .in,.wrap{max-width:1100px;margin:0 auto}
-.top h1{font-size:clamp(26px,4vw,40px)}
-.top .sub{opacity:.85;margin:6px 0 16px;font-size:15px}.top .in>.sub:last-child{margin-bottom:22px}
-.top a.back{color:#fff;opacity:.85;font-size:14px;text-decoration:none;display:inline-block;margin-bottom:8px}
-.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.tabs button{flex:none;background:transparent;color:#fff;border:0;padding:12px 16px;font:600 15px Inter,sans-serif;border-radius:10px 10px 0 0;opacity:.8;cursor:pointer;min-height:44px}
-.tabs button.on{background:var(--bg);color:var(--ink);opacity:1}
-.wrap{padding:24px max(4vw,16px) 60px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
-.btn{font:600 15px Inter,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer}
-.btn.pri{background:var(--act);border-color:var(--act);color:#fff}
-.btn.red{color:var(--red2)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.res button:focus-visible,.tabs button:focus-visible{outline:3px solid var(--act);outline-offset:2px}
-input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
-label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
-.mute{color:var(--mute);font-size:14px}
-.note{background:var(--actbg);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:16px}
-.tlist .card{cursor:pointer;display:block;text-align:left;width:100%;font:inherit;color:inherit}
-.tlist h3{font-size:20px;margin-bottom:6px}
-.pill{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--actbg);color:var(--act)}
-.match{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
-.match:first-child{border-top:0}
-.tno{font:700 26px Cinzel,serif;text-align:center;color:var(--red2)}
-.tno small{display:block;font:600 11px Inter,sans-serif;color:var(--mute)}
-.res{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px}
-.res button{font:600 15px Inter,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px;min-height:48px;cursor:pointer;overflow-wrap:anywhere}
-.res button.on{background:var(--win);border-color:var(--win);color:#fff}
-.res button.dr{padding:10px 12px;font-size:13px}
-.res button .pts{display:block;font-weight:400;font-size:12px;opacity:.75}
-.extra{margin-top:6px;font-size:13px}
-.extra button{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit;padding:4px;min-height:32px}
-.extra button.on{color:var(--red2);font-weight:700}
-.bye{color:var(--mute)}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-th{font-size:13px;color:var(--mute);font-weight:600}
-th:nth-child(2),td:nth-child(2){text-align:left;white-space:normal}
-td.pos{font-weight:700;color:var(--red2)}
-tr.cut td{border-bottom:2px solid var(--red2)}
-tr.drop td{opacity:.5}
-.scroll{overflow-x:auto}
-.bracket{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:18px;overflow-x:auto;padding-bottom:8px}
-.col{display:flex;flex-direction:column;justify-content:space-around;gap:14px}
-.col h3{font-size:16px;margin-bottom:4px}
-.bm{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
-.bm button{display:flex;justify-content:space-between;gap:8px;width:100%;border:0;background:none;color:var(--ink);font:500 15px Inter,sans-serif;padding:12px;min-height:46px;cursor:pointer;text-align:left}
-.bm button+button{border-top:1px solid var(--line)}
-.bm button.on{background:var(--win);color:#fff;font-weight:700}
-.bm button:disabled{cursor:default}
-.bm .sd{color:inherit;opacity:.65;font-size:13px}
-.champ{text-align:center;padding:28px 18px}
-.champ h2{font-size:clamp(28px,5vw,46px);color:var(--red2);margin-top:8px}
-.plist{list-style:none;margin:0;padding:0}
-.plist li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
-.plist li:first-child{border-top:0}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
-.toast.on{opacity:1}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px;z-index:5}
-.modal .card{max-width:420px;width:100%}
-details summary{cursor:pointer;font-weight:600;min-height:32px}
-
-.warn{color:var(--red2);font-weight:600;display:block;margin:4px 0}
-.okr{color:var(--act);font-weight:600;display:block;margin:4px 0}
-.res.mine{grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 6px}.res.mine.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.res.mine button{min-height:60px;font-size:17px}
-@media(prefers-reduced-motion:reduce){.toast{transition:none}}
-@media(max-width:600px){.bracket{grid-auto-flow:row;grid-auto-columns:auto}.tabs button{padding:12px 11px}table{font-size:13px}th,td{padding:8px 5px}.match{grid-template-columns:40px minmax(0,1fr)}.tno{font-size:20px}.hide-s{display:none}}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cinzel+Decorative:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body><header class="top" id="top"></header><main id="main"></main><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="vendor/supabase.js"></script>
