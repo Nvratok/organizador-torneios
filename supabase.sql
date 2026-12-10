@@ -1,4 +1,4 @@
--- Organizador de torneios: tabelas e regras de acesso
+-- FAB, rodada!: tabelas e regras de acesso
 -- Cole tudo no SQL Editor do Supabase e clique em Run.
 
 -- Perfis: um por conta. O código é o ID do jogador.
