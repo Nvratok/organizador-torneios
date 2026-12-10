@@ -21,15 +21,16 @@ async function initStore() {
   sb.channel('tudo').on('postgres_changes', { event: '*', schema: 'public' }, () => { clearTimeout(st.lt); st.lt = setTimeout(loadAll, 250); }).subscribe();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) loadAll(); });
 }
-async function loadProfile() {
+let profP = null;
+function loadProfile() { return profP ||= _loadProfile().finally(() => { profP = null; }); }
+async function _loadProfile() {
   st.me = st.session?.user?.id || null; st.profile = null; st.org = false;
   if (!st.me) return;
-  let { data } = await sb.from('profiles').select('*').eq('id', st.me).maybeSingle();
+  const get = async () => (await sb.from('profiles').select('*').eq('id', st.me).maybeSingle()).data;
+  let data = await get();
   const pendingNick = (() => { try { return localStorage.getItem('torneio-nick'); } catch { return null; } })();
-  if (!data && pendingNick) {
-    const r = await sb.from('profiles').insert({ id: st.me, nick: pendingNick.slice(0, 40) }).select().single();
-    data = r.data;
-  }
+  if (!data && pendingNick) { await sb.from('profiles').insert({ id: st.me, nick: pendingNick.slice(0, 40) }); data = await get(); }
+  if (data) { try { localStorage.removeItem('torneio-nick'); } catch {} }
   st.profile = data; st.org = !!data?.is_admin;
 }
 async function loadAll() {
@@ -326,9 +327,10 @@ async function authSubmit() {
 }
 async function mkProfile(nick) {
   if (!nick) return;
-  const r = await sb.from('profiles').insert({ id: st.me, nick }).select().single();
-  if (r.error) return toast('Não foi possível criar o perfil.');
-  st.profile = r.data; st.org = !!r.data.is_admin; await loadAll(); render();
+  const r = await sb.from('profiles').insert({ id: st.me, nick });
+  await loadProfile();
+  if (!st.profile) return toast('Não foi possível criar o perfil: ' + (r.error?.message || 'erro desconhecido'));
+  await loadAll(); render();
 }
 document.addEventListener('change', e => {
   if (e.target.id === 'rd') edit(t => t.totalRounds = Math.max(1, Math.min(15, +e.target.value || 1)));
